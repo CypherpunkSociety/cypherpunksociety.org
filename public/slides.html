@@ -1518,7 +1518,7 @@
       </section>
 
       <!-- ACADEMIC 4: CENSORED PLANET (UNIV. OF MICHIGAN) & OONI PROBE -->
-      <section class="slide" data-notes="Fourth in our academic group: how do we measure in real time when a government blocks Wikipedia, Signal, Tor, or independent news sites? Citizen Lab maintains the global URL test lists on GitHub, Professor Roya Ensafi's Censored Planet lab at the University of Michigan runs remote censorship telemetry, and OONI Probe runs on thousands of volunteer devices worldwide.">
+      <section class="slide" data-notes="Fourth in our academic group: how do we measure in real time when a government blocks Wikipedia, Signal, Tor, or independent news sites? Citizen Lab maintains the global URL test lists on GitHub, Professor Roya Ensafi's Censored Planet lab at the University of Michigan runs remote censorship telemetry, and OONI Probe runs on thousands of volunteer devices worldwide. Censorship is not only an authoritarian problem. On 21 October 2026 a French court, in a suit by the sports broadcaster beIN, penalised the Swiss non-profit DNS resolver Quad9 for not blocking domains beIN says stream its matches. The penalty was cut from 580,000 to 1,000 euros a day, but about 20 similar suits are pending in France, so Quad9 withdraws its free resolver from France on 24 November. Cisco OpenDNS had already left France and Portugal. A Belgian order requires Cloudflare, Google and Cisco to block through their public resolvers by early January 2027; all three have appealed. Cloudflare calls Quad9 a canary in the coal mine: a resolver block leaves the content online, takes down the whole domain, is bypassed in under a minute by changing resolver, gives users no explanation, and pushes them to ISP resolvers that may sell their browsing data. Sources: Quad9, Farewell, France, 22 October 2026; Cloudflare blog, Quad9's withdrawal from France, November 2026. OONI's DNS tests are how we would see this from inside France.">
         <div class="section-tag">41 / Academic & Open Telemetry · Univ. of Michigan & OONI</div>
         <h2>Censored Planet, <code>citizenlab/test-lists</code> & OONI Probe</h2>
         <div class="split">
@@ -1527,6 +1527,7 @@
               <li><strong><code>github.com/citizenlab/test-lists</code>:</strong> Community-curated lists of sensitive URLs (human rights orgs, independent media, LGBTQ+ resources, circumvention tools) for 200+ countries.</li>
               <li><strong>Censored Planet (University of Michigan):</strong> Directed by Prof. <strong>Roya Ensafi</strong> — uses remote TCP/DNS/echo measurement techniques (<em>Augur, Satellite, Hyperquack</em>) to detect national firewalls without putting in-country volunteers at risk.</li>
               <li><strong>OONI Probe (Open Observatory of Network Interference):</strong> Free open-source software that tests DNS tampering, TCP/IP blocking, and TLS SNI filtering (like China's Great Firewall blocking Wikipedia, shown at right), publishing every measurement openly to <code>explorer.ooni.org</code>.</li>
+              <li><strong>Democracies block too:</strong> fined over beIN sports domains, Quad9 leaves France on 24 Nov 2026 · Belgium orders Cloudflare, Google &amp; Cisco DNS to block.</li>
             </ul>
           </div>
           <div class="photo-card tall contain">

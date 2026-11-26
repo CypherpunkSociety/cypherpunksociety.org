@@ -425,16 +425,56 @@
         </div>
       </section>
 
+      <section class="slide" data-notes="Some history first, because the dark web was predicted on the same mailing list we spent November on. In 1988 Tim May, a retired Intel physicist and later a Cypherpunks founder with Eric Hughes and John Gilmore, wrote The Crypto Anarchist Manifesto: cryptography would make anonymous markets that states could not stop. He posted it to the Cypherpunks list in 1992. In 1993 he went further with BlackNet, a thought experiment for an anonymous market in secrets paid for in untraceable money; it describes Silk Road almost exactly, 18 years early. The technology came from somewhere else entirely. In the mid-1990s Paul Syverson, David Goldschlag and Michael Reed at the US Naval Research Laboratory invented onion routing to protect government communications. Roger Dingledine and Nick Mathewson built Tor with Syverson: an alpha in September 2002, public in 2003, and in 2004 the Navy released the code under a free licence and onion services went live; and the Tor Project became a nonprofit in December 2006. There is a tension worth sitting with: an anonymity network only works if it has a crowd, so the Navy needed civilians, dissidents and journalists on it, and the same crowd now hides drug markets. Tor's funding history is still argued about; Yasha Levine's Surveillance Valley is the critical case, and Tor's defenders, Micah Lee among them, have rebutted it.">
+        <div class="section-tag">04 / 1988–2006 · From the Cypherpunks List to the Naval Research Lab</div>
+        <h2>Predicted in 1988, Built by the Navy</h2>
+        <div class="split" style="align-items: flex-start;">
+          <div class="text-col">
+            <ul>
+              <li><strong>1988, Tim May, <em>The Crypto Anarchist Manifesto</em>:</strong> anonymous markets that states cannot stop. Posted to the Cypherpunks list in 1992.</li>
+              <li><strong>1993, BlackNet:</strong> May's thought experiment, an anonymous market for secrets paid in untraceable money. The dark web, described 18 years early.</li>
+              <li><strong>1995–96, US Naval Research Laboratory:</strong> Syverson, Goldschlag and Reed invent onion routing to hide <em>government</em> traffic.</li>
+              <li><strong>2002–04, Tor:</strong> Dingledine and Mathewson build it with Syverson: alpha 2002, public 2003, code freed and onion services in 2004.</li>
+              <li><strong>2006:</strong> the Tor Project becomes a nonprofit. The Navy's tool is now everyone's.</li>
+            </ul>
+          </div>
+          <div class="text-col">
+            <div style="margin: 0.9rem 0 0 0; padding: 0.9rem 1.2rem; background: #151a22; border-left: 3px solid var(--amber); border-radius: 0 6px 6px 0; font-size: 1.12rem; line-height: 1.5; color: #d8dee9;">“A specter is haunting the modern world, the specter of crypto anarchy.”<br><span style="color: var(--muted); font-size: 0.95rem;">Tim May, The Crypto Anarchist Manifesto, 1988</span></div>
+            <div style="margin: 0.9rem 0 0 0; padding: 0.9rem 1.2rem; background: #151a22; border-left: 3px solid var(--amber); border-radius: 0 6px 6px 0; font-size: 1.12rem; line-height: 1.5; color: #d8dee9;">Onion routing only hides you in a crowd. The Navy needed civilians on the network so its own traffic would not stand out.</div>
+          </div>
+        </div>
+      </section>
+
       <section class="slide" data-notes="Part one. The comforting story is that police take down a market and the trade shrinks. Europol's own threat assessment says something else.">
         <div style="max-width: 980px; margin: 0 auto; width: 100%; display: flex; flex-direction: column; justify-content: center; gap: 1.1rem;">
-          <div class="section-tag">04 / Part 1</div>
+          <div class="section-tag">05 / Part 1</div>
           <h1 style="font-size: clamp(2.4rem, 4.2vw, 3.6rem);">Takedowns don't end the trade.</h1>
           <div class="subtitle" style="max-width: 860px; font-size: 1.35rem;">They fragment it.</div>
         </div>
       </section>
 
-      <section class="slide" data-notes="On November 13, Europol announced Operation TorNado: 354 vendors and buyers arrested across 14 countries, 209 firearms, users of Archetyp, Nemesis, Tor2Door, Bohemia and Kingdom. That is a real win, and it is the follow-up to the June 2025 Archetyp takedown, a market with 600,000 users and at least 250 million euros traded that allowed fentanyl. Now watch what happened next, from Europol's own 2026 threat assessment. Within weeks Abacus and MGM Grand, the largest remaining Bitcoin markets, shut down and kept their users' money rather than wait for a raid. A new market, BlackOps, opened in July 2025 with almost 42,000 listings and had 64,000 by November. Europol's words: markets no longer have time to build large user bases, so the trade fragments, and forums act as migration hubs. Chainalysis put 2025 darknet inflows at about 2.6 billion dollars, mostly Russian-language markets. Takedowns raise the cost; they do not end the trade.">
-        <div class="section-tag">05 / Nov 13, 2026 · Europol & 14 Countries</div>
+      <section class="slide" data-notes="Between Silk Road and TorNado, police learned three techniques, and every one goes through a door, not the cipher. In 2015, Operation Pacifier: the FBI seized Playpen, a child-abuse site, kept it running for about two weeks, and used what it called a network investigative technique, malware delivered through a Tor Browser bug, to report visitors' real IP addresses; it hit more than 8,000 computers in 120 countries, and the courts are still arguing about that one warrant. In 2017, Operation Bayonet: Dutch police quietly took over the Hansa market and ran it for a month; then the FBI took down AlphaBay, its users fled to Hansa, and the police collected their details, passing about 10,000 buyers' addresses to Europol. That is door three, the operator, four years before ANOM. In 2019, Welcome to Video, another child-abuse site, was found by following Bitcoin, and 337 users were arrested in 38 countries; Andy Greenberg's Tracers in the Dark tells all three stories. Not one of them broke Tor's cryptography.">
+        <div class="section-tag">06 / 2013–2019 · Before TorNado</div>
+        <h2>How Police Learned to Open the Doors</h2>
+        <div class="split">
+          <div class="text-col">
+            <ul>
+              <li><strong>2013, Silk Road:</strong> an open laptop at Glen Park.</li>
+              <li><strong>2015, Playpen (Operation Pacifier):</strong> the FBI ran a child-abuse site for two weeks and pushed malware through Tor Browser to log visitors' real IPs: 8,000+ computers in 120 countries.</li>
+              <li><strong>2017, Hansa (Operation Bayonet):</strong> Dutch police secretly <em>ran</em> the market for a month, then took down AlphaBay and caught the users fleeing to it. Door 3, four years before ANOM.</li>
+              <li><strong>2019, Welcome to Video:</strong> found by following Bitcoin; 337 users arrested in 38 countries.</li>
+              <li><strong>Not one broke Tor's cryptography.</strong></li>
+            </ul>
+          </div>
+          <div class="photo-card tall">
+            <img src="/slides-img/silk-road-seized.jpg" alt="FBI seizure banner on the Silk Road onion site">
+            <div class="photo-caption"><strong>This Hidden Site Has Been Seized:</strong> the banner that replaced Silk Road, Oct 2013. (FBI, public domain)</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" data-notes="On November 13 Europol announced Operation TorNado: 354 vendors and buyers arrested in 14 countries, 209 firearms, users of Archetyp and four other markets. It follows the June 2025 Archetyp takedown, 600,000 users and 250 million euros. Then read Europol's own threat assessment: within weeks Abacus and MGM Grand closed and kept their users' money rather than wait for a raid, and BlackOps opened with 42,000 listings and had 64,000 by November. Markets no longer live long enough to grow, so the trade fragments and forums act as migration hubs. Takedowns raise the cost; they do not end the trade.">
+        <div class="section-tag">07 / Nov 13, 2026 · Europol & 14 Countries</div>
         <h2>Operation TorNado, and What Europol Admits</h2>
         <div class="split" style="align-items: flex-start;">
           <div class="text-col">
@@ -457,7 +497,7 @@
       </section>
 
       <section class="slide" data-notes="Where does the trade go? Europol's answer is careful: it never names Telegram or any app. It describes a hybrid ecosystem of anonymity, Tor markets intertwined with end-to-end encrypted messaging, and says the line between the surface web and the dark web is blurring. The reason is reach: an app from an app store needs no Tor Browser, no onion address, no PGP, so the customer base is far larger. The United Nations Office on Drugs and Crime does name Telegram. Its October 2024 report found thousands of channels serving Southeast Asian scam compounds, selling stolen data, malware and deepfake tools. Huione Guarantee, a Telegram-based escrow market, moved about 27 billion dollars before Telegram banned it in May 2025; its successor Tudou wound down in January 2026, but Xinbi still trades. So the shift is real, but it is an addition to the markets, not a replacement.">
-        <div class="section-tag">06 / Europol · UNODC · 2024–2026</div>
+        <div class="section-tag">08 / Europol · UNODC · 2024–2026</div>
         <h2>A “Hybrid Ecosystem of Anonymity”</h2>
         <div class="split" style="align-items: flex-start;">
           <div class="text-col">
@@ -481,14 +521,14 @@
 
       <section class="slide" data-notes="Part two. A lot of people, criminals included, believe Telegram is private. Let us look at what it actually is.">
         <div style="max-width: 980px; margin: 0 auto; width: 100%; display: flex; flex-direction: column; justify-content: center; gap: 1.1rem;">
-          <div class="section-tag">07 / Part 2</div>
+          <div class="section-tag">09 / Part 2</div>
           <h1 style="font-size: clamp(2.4rem, 4.2vw, 3.6rem);">Telegram is not a safe room.</h1>
           <div class="subtitle" style="max-width: 860px; font-size: 1.35rem;">It's a shop window with the lights on.</div>
         </div>
       </section>
 
       <section class="slide" data-notes="Start with the basics most users get wrong. Telegram's ordinary chats, groups and channels are cloud chats: encrypted to Telegram's servers, stored there, readable by Telegram. Only the opt-in one-to-one secret chats are end-to-end encrypted, and groups can never be. The client code points to data centres in Miami, Amsterdam and Singapore; the company runs from Dubai. Telegram's defence is the FAQ on the right: data and keys split across legal entities in different jurisdictions, so no single government can compel it. Then in August 2024 Pavel Durov was arrested in France, and Telegram changed its policy to hand IP addresses and phone numbers to authorities in response to valid legal requests. That is door three from last month, the operator, opening.">
-        <div class="section-tag">08 / Telegram · What It Actually Is</div>
+        <div class="section-tag">10 / Telegram · What It Actually Is</div>
         <h2>Cloud Chats, Split Keys, and a Change of Policy</h2>
         <div class="split" style="align-items: flex-start;">
           <div class="text-col">
@@ -509,8 +549,8 @@
         </div>
       </section>
 
-      <section class="slide" data-notes="Door four is inside the data centre. In June 2025 the Russian investigative outlet iStories, with OCCRP, recorded their own Telegram traffic with Wireshark and traced the IP addresses to Global Network Management, a company registered in Antigua and Barbuda. Court records from a Florida case show its owner, Vladimir Vedeneev, is a St Petersburg network engineer; his company leased more than 10,000 IP addresses to Telegram, he was the only person authorised to access Telegram's servers in a Miami data centre, his company owns a router in the server room, and Durov empowered him to sign documents as Telegram's CFO. A sister company, Electrontelecom, assigns more than 5,000 more Telegram addresses, and its 2024 accounts show the FSB as a major client, installing equipment for an FSB surveillance system in St Petersburg. Be precise here: iStories found no evidence that any data was handed over, and Telegram denies providers have access. The risk is metadata. Telegram's protocol puts an unencrypted device identifier, the auth_key_id, on each message, so whoever watches the wire can tie traffic to one device and its IP address, even for secret chats.">
-        <div class="section-tag">09 / iStories &amp; OCCRP · June 10, 2025</div>
+      <section class="slide" data-notes="Door four is inside the data centre. In June 2025 iStories and OCCRP recorded their own Telegram traffic and traced the IP addresses to Global Network Management, registered in Antigua. Florida court records show its owner, St Petersburg engineer Vladimir Vedeneev, leased Telegram more than 10,000 addresses, was the only person authorised in its Miami data centre, owns a router in the server room, and could sign as Telegram's CFO. A sister company, Electrontelecom, assigns 5,000 more and counts the FSB as a major client. Be precise: iStories found no evidence data was handed over, and Telegram denies any access. The risk is metadata: an unencrypted device identifier on every message lets whoever watches the wire tie traffic to one device and its IP address, even in secret chats.">
+        <div class="section-tag">11 / iStories &amp; OCCRP · June 10, 2025</div>
         <h2>Door 4: The Man in the Middle</h2>
         <div class="split" style="align-items: flex-start;">
           <div class="text-col">
@@ -530,14 +570,14 @@
 
       <section class="slide" data-notes="Part three. If Telegram is this exposed, who is still using it? The amateurs. The serious Russian crews left, and the reason tells us how the Russian state treats them.">
         <div style="max-width: 980px; margin: 0 auto; width: 100%; display: flex; flex-direction: column; justify-content: center; gap: 1.1rem;">
-          <div class="section-tag">10 / Part 3</div>
+          <div class="section-tag">12 / Part 3</div>
           <h1 style="font-size: clamp(2.4rem, 4.2vw, 3.6rem);">The professionals already left.</h1>
           <div class="subtitle" style="max-width: 860px; font-size: 1.35rem;">Russia's ransomware crews treat Telegram as a billboard, not a back room.</div>
         </div>
       </section>
 
       <section class="slide" data-notes="Recorded Future's Insikt Group calls it controlled impunity. Since Operation Endgame began in May 2024, Russian police have made showy arrests, but of expendable people: money launderers, low-level affiliates. Crews useful to the security services are left alone. The evidence is mostly the Conti and Black Basta leaked chats, and Insikt itself calls it anecdotal, so say it that way. A Qakbot developer claimed Conti's leader, Stern, identified by German authorities as Vitalii Kovalev, was linked to the FSB. Another Conti figure, Professor, gave a list to the GRU and talked about paying SVR contacts. Conti targeted Bellingcat's investigators, reportedly for the FSB, which matters to an OSINT community like ours. Several of these people are on the EU Most Wanted list and Russian prosecutors have done nothing. Insikt's summary: the relationship has gone from passive tolerance to active management.">
-        <div class="section-tag">11 / Recorded Future · Dark Covenant 3.0 · Oct 2025</div>
+        <div class="section-tag">13 / Recorded Future · Dark Covenant 3.0 · Oct 2025</div>
         <h2>“Controlled Impunity”</h2>
         <div class="split" style="align-items: flex-start;">
           <div class="text-col">
@@ -561,7 +601,7 @@
       </section>
 
       <section class="slide" data-notes="So where do the professionals talk? Recruiting is still public: Insikt counted at least 21 new ransomware affiliate programmes since May 2024, advertised on Ramp, XSS, BreachForums and Telegram, and operators still prefer Russian speakers because they assume English speakers are researchers or police. But negotiation and coordination have moved. On Exploit and XSS, users tell each other that centralised platforms and email providers comply with law enforcement, and recommend Session, Jabber and Tox, while warning that Tox can leak IP addresses between users. Insikt also notes Telegram's low barriers fill it with copycats and resold leaks, which pushes serious crews further off public channels. Their phrase for the result: trading scale for survivability. And Moscow is closing Telegram from the other side: Roskomnadzor began throttling it in February 2026, OONI measured about 95 percent failure on many Russian networks by April, and users are being pushed onto the state messenger MAX. The irony: the platform criminals fled to is now distrusted by criminals and blocked by the state they live in.">
-        <div class="section-tag">12 / Dark Covenant 3.0 · Underground Forums 2024–2025</div>
+        <div class="section-tag">14 / Dark Covenant 3.0 · Underground Forums 2024–2025</div>
         <h2>Off Telegram: Session, Jabber, Tox</h2>
         <div class="split" style="align-items: flex-start;">
           <div class="text-col">
@@ -581,14 +621,14 @@
 
       <section class="slide" data-notes="Part four, and this one is about us, not criminals. Blocking is not only something authoritarian states do.">
         <div style="max-width: 980px; margin: 0 auto; width: 100%; display: flex; flex-direction: column; justify-content: center; gap: 1.1rem;">
-          <div class="section-tag">13 / Part 4</div>
+          <div class="section-tag">15 / Part 4</div>
           <h1 style="font-size: clamp(2.4rem, 4.2vw, 3.6rem);">Democracies block too.</h1>
           <div class="subtitle" style="max-width: 860px; font-size: 1.35rem;">Not with firewalls. With fines on the DNS.</div>
         </div>
       </section>
 
-      <section class="slide" data-notes="On October 21 a French court sided with beIN, the Qatari sports broadcaster, against Quad9, the Swiss non-profit that runs the public resolver at 9.9.9.9, for not blocking domains beIN says stream its matches. The fine was cut from 580,000 to 1,000 euros a day, but Quad9 faces about 20 similar suits in France, so it announced it would stop serving France from November 24. An appeal is pending; check its blog for the current state before you present. It is part of a pattern: Cisco's OpenDNS already left France and Portugal, Mullvad shut its public DNS on November 2 and now sponsors Quad9, and a Belgian order requires Cloudflare, Google and Cisco to block through their resolvers by early January, which all three have appealed. Cloudflare's argument is worth knowing because it is ours: a resolver block leaves the content online, takes down whole domains, gives users no explanation, is beaten by changing resolver in under a minute, and pushes people onto ISP resolvers that may sell their browsing data. OONI's DNS tests are how anyone can measure this from inside a country.">
-        <div class="section-tag">14 / Oct–Nov 2026 · France, Belgium &amp; the Public Resolvers</div>
+      <section class="slide" data-notes="On October 21 a French court sided with beIN, the Qatari sports broadcaster, against Quad9, the Swiss non-profit resolver at 9.9.9.9, for not blocking match streams. The fine was cut to 1,000 euros a day, but with about 20 similar suits pending Quad9 announced it would stop serving France from November 24; an appeal is pending, so check its blog before presenting. Cisco OpenDNS already left France and Portugal, Mullvad closed its public DNS on November 2, and Belgium has ordered Cloudflare, Google and Cisco to block by January, which all three have appealed. Cloudflare's argument is ours: a resolver block leaves the content up, takes whole domains down, explains nothing, and is beaten by switching resolver in under a minute. OONI's DNS tests measure it from inside a country.">
+        <div class="section-tag">16 / Oct–Nov 2026 · France, Belgium &amp; the Public Resolvers</div>
         <h2>Quad9 Fined Out of France</h2>
         <div class="split" style="align-items: flex-start;">
           <div class="text-col">
@@ -607,7 +647,7 @@
       </section>
 
       <section class="slide" data-notes="Four lessons, one for each door. First, ask who holds the keys, the updates and the servers, and prefer open source on mainstream hardware with end-to-end encryption by default; Signal, not a cloud chat that markets itself as private. Second, centralised platforms comply, with courts, with police, and sometimes with governments you would not choose; plan for it. Third, metadata is the leak: Telegram's device identifier, the advertising ID that Webloc buys from November's slide 45, your resolver's logs. Encrypting content is not enough. Fourth, circumvention is infrastructure, and somebody has to run it: Tor relays, Snowflake proxies, resolvers, OONI probes. Which is exactly what the clinic does next.">
-        <div class="section-tag">15 / Recap · What It Means for Defenders</div>
+        <div class="section-tag">17 / Recap · What It Means for Defenders</div>
         <h2>Four Lessons, One Per Door</h2>
         <div class="recap-grid">
           <div class="recap-item"><strong>Ask who holds the keys, the updates, the servers</strong>Open source, mainstream hardware, end-to-end by default. Signal, not a “private” cloud chat.</div>
@@ -619,7 +659,7 @@
       </section>
 
       <section class="slide" data-notes="Now the hands-on part, about 90 minutes, and you leave with three things. One, a Tor Browser you understand: what a circuit is, what the security levels do, why you should not resize the window, and what an onion service is. Two, a Snowflake proxy running, so your browser becomes a bridge for someone in Iran or Russia; Tor's Snowflake Volunteer app does the same from an Android phone. Three, your own breach exposure checked without handing anyone new data, using Have I Been Pwned's k-anonymity model, where only the first five characters of a password hash ever leave your machine. And if there is time, ransomware.live, which tracks leak-site postings so you can see whether your employer has been hit without visiting a leak site yourself. The full checklist and links are on the workshops page.">
-        <div class="section-tag">16 / Now · The Clinic · 90 Minutes</div>
+        <div class="section-tag">18 / Now · The Clinic · 90 Minutes</div>
         <h2>Dark Web for Defenders</h2>
         <div class="split">
           <div class="text-col">
@@ -644,8 +684,24 @@
         </div>
       </section>
 
+      <section class="slide" data-notes="If you read one book, read Andy Greenberg's Tracers in the Dark; it covers Hansa, AlphaBay and Welcome to Video from the investigators' side. Dark Wire is the ANOM story. American Kingpin is the Silk Road story, and Kevin Poulsen's Kingpin is the San Francisco carding scene that came before it; Poulsen later built the prototype of SecureDrop with Aaron Swartz. Joseph Menn's Fatal System Error is the background to tonight's Russia section. The Tor design paper and Nicolas Christin's Silk Road measurement study are readable and short. And for a fight, Surveillance Valley argues Tor's government funding compromises it; Tor's defenders, such as Micah Lee, have rebutted it, and you should read both. The full list, with more titles, is on the workshops page.">
+        <div class="section-tag">19 / Read Next</div>
+        <h2>Six Books, Two Papers, One Archive</h2>
+        <div class="recap-grid dense">
+          <div class="recap-item"><strong>Andy Greenberg, <em>Tracers in the Dark</em> (2022)</strong>Start here: Bitcoin tracing, AlphaBay, Hansa, Welcome to Video.</div>
+          <div class="recap-item"><strong>Joseph Cox, <em>Dark Wire</em> (2024)</strong>ANOM, the FBI's own crime phone: door 3 at global scale.</div>
+          <div class="recap-item"><strong>Nick Bilton, <em>American Kingpin</em> (2017)</strong>Silk Road, from first listing to Glen Park.</div>
+          <div class="recap-item"><strong>Kevin Poulsen, <em>Kingpin</em> (2011)</strong>Max Butler's San Francisco carding empire, before Tor markets.</div>
+          <div class="recap-item"><strong>Joseph Menn, <em>Fatal System Error</em> (2010)</strong>Russian crime and state protection: the roots of controlled impunity.</div>
+          <div class="recap-item"><strong>Andy Greenberg, <em>This Machine Kills Secrets</em> (2012)</strong>From the cypherpunks to Tor and WikiLeaks.</div>
+          <div class="recap-item"><strong>The papers</strong>Dingledine, Mathewson &amp; Syverson, <em>Tor: The Second-Generation Onion Router</em> (2004) · Christin, <em>Traveling the Silk Road</em> (2013)</div>
+          <div class="recap-item"><strong>The primary sources</strong>Tim May's <em>Crypto Anarchist Manifesto</em> and <em>Cyphernomicon</em> · Gwern's darknet market archives</div>
+        </div>
+        <div class="recap-takeaway"><strong>For an argument:</strong> Yasha Levine, <em>Surveillance Valley</em> (2018), the case that Tor's military funding compromises it; Tor's defenders, such as Micah Lee, rebut it. Read both sides.</div>
+      </section>
+
       <section class="slide" data-notes="Everything tonight comes from these sources, and two of them, Dark Covenant and the iStories investigation, rest partly on leaked chats and documents rather than court findings, so quote them with that caveat. The slides from both meetings are on the website, in the talks archive on the docs page.">
-        <div class="section-tag">17 / Sources &amp; Further Reading</div>
+        <div class="section-tag">20 / Sources &amp; Further Reading</div>
         <h2>Read These Before You Repeat Me</h2>
         <div class="recap-grid dense">
           <div class="recap-item"><strong>Europol</strong>IOCTA 2026, <em>The evolving threat landscape</em> (doi:10.2813/5737847); Operation TorNado release, Nov 13 2026</div>
@@ -672,7 +728,7 @@
     </div>
 
     <div class="bottombar">
-      <div id="slide-counter">Slide 1 / 17</div>
+      <div id="slide-counter">Slide 1 / 20</div>
       <div>Click any archival photo to zoom · <code>←</code> <code>→</code> Navigate · <code>N</code> Speaker Notes · <code>F</code> Fullscreen</div>
       <div class="controls">
         <button onclick="prevSlide()">← Prev</button>

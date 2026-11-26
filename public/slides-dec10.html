@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cypherpunk Society — The Dark Web Didn't Die (Dec 10, 2026)</title>
+  <style>
+    :root {
+      --bg: #0b0d10;
+      --panel: #13171d;
+      --border: #262c36;
+      --text: #eceff4;
+      --muted: #9aa5b4;
+      --accent: #a3be8c;
+      --accent-bright: #b8d89be6;
+      --cyan: #88c0d0;
+      --amber: #ebcb8b;
+      --red: #bf616a;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      overflow: hidden;
+    }
+    .deck {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.65rem 2.2rem;
+      border-bottom: 1px solid var(--border);
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: #0e1116;
+      flex-shrink: 0;
+    }
+    .topbar a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .slide-container {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+    }
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 2rem 3.5rem 1.8rem 3.5rem;
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      max-width: 1380px;
+      margin: 0 auto;
+      overflow-y: auto;
+      background: var(--bg);
+    }
+    .slide.active {
+      display: flex;
+    }
+    .section-tag {
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      margin-bottom: 0.45rem;
+    }
+    h1 {
+      font-size: 2.75rem;
+      line-height: 1.12;
+      margin: 0 0 0.7rem 0;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+    h2 {
+      font-size: 2.05rem;
+      line-height: 1.18;
+      margin: 0 0 0.65rem 0;
+      letter-spacing: -0.015em;
+      color: #ffffff;
+    }
+    .subtitle {
+      font-size: 1.18rem;
+      line-height: 1.5;
+      color: var(--muted);
+      max-width: 900px;
+      margin-bottom: 1.1rem;
+    }
+    .split {
+      display: grid;
+      grid-template-columns: 1.05fr 1.15fr;
+      gap: 2rem;
+      align-items: center;
+      width: 100%;
+    }
+    .split-equal {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.6rem;
+      align-items: center;
+      width: 100%;
+    }
+    .split-three {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 1.25rem;
+      align-items: stretch;
+      width: 100%;
+    }
+    .photo-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      align-items: stretch;
+    }
+    .photo-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.45);
+    }
+    .photo-card img {
+      width: 100%;
+      height: 340px;
+      object-fit: cover;
+      display: block;
+      background: #07080a;
+      cursor: zoom-in;
+    }
+    .photo-card.contain img {
+      object-fit: contain;
+      padding: 0.5rem;
+    }
+    .photo-card.tall img {
+      height: 410px;
+    }
+    .photo-card.short img {
+      height: 235px;
+    }
+    .compact-photos .photo-card.short img {
+      height: 180px;
+    }
+    .photo-caption {
+      padding: 0.55rem 0.85rem;
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 0.74rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      background: #10141a;
+      line-height: 1.4;
+    }
+    .photo-caption strong {
+      color: var(--amber);
+    }
+    .text-col ul {
+      margin: 0.4rem 0 0 0;
+      padding-left: 1.25rem;
+      font-size: 1.06rem;
+      line-height: 1.62;
+    }
+    .text-col li {
+      margin-bottom: 0.55rem;
+    }
+    .text-col li strong {
+      color: #ffffff;
+    }
+    .text-col ul ul {
+      margin-top: 0.28rem;
+      font-size: 0.93em;
+      line-height: 1.5;
+      color: #d8dee9;
+    }
+    .text-col ul ul li {
+      margin-bottom: 0.22rem;
+    }
+    blockquote {
+      margin: 0.7rem 0;
+      padding: 0.95rem 1.25rem;
+      background: #12171e;
+      border-left: 4px solid var(--accent);
+      font-size: 1.08rem;
+      line-height: 1.55;
+      font-style: italic;
+      color: #e5e9f0;
+      border-radius: 0 6px 6px 0;
+    }
+    blockquote cite {
+      display: block;
+      margin-top: 0.45rem;
+      font-size: 0.84rem;
+      font-style: normal;
+      font-family: "SFMono-Regular", Consolas, monospace;
+      color: var(--accent);
+    }
+    code {
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 0.88em;
+      background: #1b212c;
+      color: var(--cyan);
+      padding: 0.12rem 0.38rem;
+      border-radius: 4px;
+    }
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      margin-top: 0.8rem;
+    }
+    .pill {
+      font-family: "SFMono-Regular", Consolas, monospace;
+      font-size: 0.78rem;
+      padding: 0.28rem 0.65rem;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: #151a22;
+      color: var(--amber);
+    }
+    .notes-panel {
+      display: none;
+      background: #10141b;
+      border-top: 2px solid var(--accent);
+      padding: 0.85rem 3.5rem;
+      font-size: 0.94rem;
+      line-height: 1.5;
+      color: #d8dee9;
+      max-height: 22vh;
+      overflow-y: auto;
+      flex-shrink: 0;
+    }
+    .notes-panel.visible {
+      display: block;
+    }
+    .notes-label {
+      font-family: "SFMono-Regular", Consolas, monospace;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      margin-bottom: 0.2rem;
+    }
+    .bottombar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.6rem 2.2rem;
+      border-top: 1px solid var(--border);
+      background: #0e1116;
+      font-family: "SFMono-Regular", Consolas, monospace;
+      font-size: 0.8rem;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    .controls {
+      display: flex;
+      gap: 0.45rem;
+      align-items: center;
+    }
+    button {
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.75rem;
+      border-radius: 4px;
+      font-family: "SFMono-Regular", Consolas, monospace;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    button:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .progress-bar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 3px;
+      background: var(--accent);
+      transition: width 0.2s ease;
+    }
+    /* Lightbox modal for zooming any historical photo */
+    #lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 7, 10, 0.92);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      cursor: zoom-out;
+    }
+    #lightbox.open {
+      display: flex;
+    }
+    #lightbox img {
+      max-width: 94vw;
+      max-height: 90vh;
+      object-fit: contain;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.8);
+    }
+    @media print {
+      html, body { overflow: visible; height: auto; background: #0b0d10; }
+      .topbar, .bottombar, .notes-panel { display: none !important; }
+      .deck, .slide-container { height: auto; overflow: visible; }
+      .slide {
+        position: relative;
+        display: flex !important;
+        page-break-after: always;
+        min-height: 95vh;
+        border-bottom: 1px solid var(--border);
+      }
+    }
+  
+    .recap-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.1rem 2.4rem;
+      width: 100%;
+      margin-top: 0.3rem;
+    }
+    .recap-item {
+      border-left: 3px solid var(--accent);
+      padding: 0.15rem 0 0.15rem 1rem;
+      font-size: 1.22rem;
+      line-height: 1.5;
+    }
+    .recap-item strong {
+      display: block;
+      color: #ffffff;
+      margin-bottom: 0.12rem;
+    }
+    .recap-item code { font-size: 0.92em; }
+    .recap-grid.dense { gap: 0.7rem 2rem; }
+    .recap-grid.dense .recap-item { font-size: 1.04rem; line-height: 1.42; }
+    .recap-takeaway {
+      margin-top: 1.4rem;
+      padding: 0.8rem 1.1rem;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--amber);
+      background: #151a22;
+      font-size: 1.2rem;
+      line-height: 1.5;
+    }
+    .recap-takeaway strong { color: var(--amber); }
+</style>
+</head>
+<body>
+  <div id="lightbox" onclick="this.classList.remove('open')">
+    <img id="lightbox-img" src="" alt="Zoomed historical photograph">
+  </div>
+
+  <div class="deck">
+    <div class="topbar">
+      <div>CYPHERPUNK SOCIETY // MEETING 2 — FRONTIER TOWER (995 MARKET ST, SF)</div>
+      <div>THURSDAY, DEC 10, 2026 · 18:30 PST · <a href="/">cypherpunksociety.org</a></div>
+    </div>
+
+    <div class="slide-container">
+
+
+      <section class="slide active" data-notes="Welcome back to Frontier Tower. Last month we told the history; tonight we use it. The talk runs about 25 minutes and then we go straight into the hands-on clinic, so keep a laptop handy. The argument in one line: the dark web did not die, it moved, and the places it moved to are watched more closely than the places it left. Every claim tonight has a source on the last slide, and the slides are on the website under talks.">
+        <div style="max-width: 980px; margin: 0 auto; width: 100%; display: flex; flex-direction: column; justify-content: center; gap: 1.1rem;">
+          <div class="section-tag">01 / Meeting 2 · Talk &amp; Clinic · Thursday, December 10, 2026</div>
+          <h1 style="font-size: clamp(2.6rem, 4.8vw, 4.1rem);">The Dark Web Didn't Die.<br>It Moved, and Someone's Watching.</h1>
+          <div class="subtitle" style="max-width: 860px; font-size: clamp(1.15rem, 1.9vw, 1.45rem);">Takedowns, Telegram, Russia's protected hackers, and the democracies that block too. Then: <em>dark web for defenders</em>, hands-on.</div>
+          <div style="margin: 0.6rem 0; padding: 1.1rem 1.5rem; background: #12171e; border-left: 4px solid var(--accent); border-radius: 0 6px 6px 0; max-width: 720px;">
+            <div style="font-size: 1.4rem; font-weight: 700; color: #ffffff;">Morgan Hough</div>
+            <div style="font-size: 1.02rem; line-height: 1.7; color: #d8dee9;">Cypherpunk Society · Frontier Tower</div>
+          </div>
+          <div class="meta-strip">
+            <span class="pill">Thursday, December 10, 2026 · 18:30 PST</span>
+            <span class="pill">Frontier Tower · 995 Market St, San Francisco</span>
+            <span class="pill">cypherpunksociety.org/slides-dec10</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" data-notes="Last month's one-line lesson: in every case we looked at, from Silk Road to the crime phones, the cryptography held. What failed was operational security, the people and the platforms around the math. Hold on to that, because tonight we watch it happen three more times: in the markets, on Telegram, and in Russia.">
+        <div style="max-width: 980px; margin: 0 auto; width: 100%; display: flex; flex-direction: column; justify-content: center; gap: 1.1rem;">
+          <div class="section-tag">02 / Where we left off</div>
+          <h1 style="font-size: clamp(2.4rem, 4.2vw, 3.6rem);">Cryptography didn't break.<br>Opsec did.</h1>
+          <div class="subtitle" style="max-width: 860px; font-size: 1.35rem;">The one-line lesson of the November talk. Tonight it happens three more times.</div>
+        </div>
+      </section>
+
+      <section class="slide" data-notes="A one-slide recap for anyone who missed November; the full version is slides 25 to 28 of the first deck. Silk Road fell at the Glen Park library because the laptop was open, not because Tor or Bitcoin broke. Every market since has died one of two ways: police find the server, or the owner runs off with the escrow. And the crime phones, EncroChat, Sky ECC, ANOM and the rest, fell through four doors without a single broken cipher: the server held the keys, the update channel became an implant, the operator was the police, or police read the data at the server. Remember doors three and four, because Telegram walks through both.">
+        <div class="section-tag">03 / Recap · Slides 25–28 of November</div>
+        <h2>Glen Park, and the Four Open Doors</h2>
+        <div class="split">
+          <div class="text-col">
+            <ul>
+              <li><strong>Oct 1, 2013, Glen Park library:</strong> the FBI took Silk Road by grabbing an <em>open</em> laptop. AlphaBay's admin fell the same way in 2017.</li>
+              <li><strong>Every market dies one of two ways:</strong> the server is found, or the owner takes the escrow.</li>
+              <li><strong>Nine crime-phone networks, zero broken ciphers.</strong> Four doors:
+                <ul>
+                  <li>1 · the server held the keys · 2 · the update channel</li>
+                  <li>3 · the operator (ANOM <em>was</em> the FBI) · 4 · inside the data centre</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+          <div class="photo-card tall">
+            <img src="/slides-img/ulbricht-laptop-fbi.jpg" alt="The Samsung laptop the FBI seized open at Glen Park library">
+            <div class="photo-caption"><strong>FBI Artifact of the Month:</strong> Ulbricht's laptop, seized open at Glen Park, Oct 2013. (Photo: FBI, public domain)</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" data-notes="Part one. The comforting story is that police take down a market and the trade shrinks. Europol's own threat assessment says something else.">
+        <div style="max-width: 980px; margin: 0 auto; width: 100%; display: flex; flex-direction: column; justify-content: center; gap: 1.1rem;">
+          <div class="section-tag">04 / Part 1</div>
+          <h1 style="font-size: clamp(2.4rem, 4.2vw, 3.6rem);">Takedowns don't end the trade.</h1>
+          <div class="subtitle" style="max-width: 860px; font-size: 1.35rem;">They fragment it.</div>
+        </div>
+      </section>
+
+      <section class="slide" data-notes="On November 13, Europol announced Operation TorNado: 354 vendors and buyers arrested across 14 countries, 209 firearms, users of Archetyp, Nemesis, Tor2Door, Bohemia and Kingdom. That is a real win, and it is the follow-up to the June 2025 Archetyp takedown, a market with 600,000 users and at least 250 million euros traded that allowed fentanyl. Now watch what happened next, from Europol's own 2026 threat assessment. Within weeks Abacus and MGM Grand, the largest remaining Bitcoin markets, shut down and kept their users' money rather than wait for a raid. A new market, BlackOps, opened in July 2025 with almost 42,000 listings and had 64,000 by November. Europol's words: markets no longer have time to build large user bases, so the trade fragments, and forums act as migration hubs. Chainalysis put 2025 darknet inflows at about 2.6 billion dollars, mostly Russian-language markets. Takedowns raise the cost; they do not end the trade.">
+        <div class="section-tag">05 / Nov 13, 2026 · Europol & 14 Countries</div>
+        <h2>Operation TorNado, and What Europol Admits</h2>
+        <div class="split" style="align-items: flex-start;">
+          <div class="text-col">
+            <ul>
+              <li><strong>TorNado, Nov 13 2026:</strong> 354 vendors and buyers arrested, 209 firearms seized, from Archetyp, Nemesis, Tor2Door, Bohemia and Kingdom.</li>
+              <li><strong>Archetyp, June 2025:</strong> 600,000 users, €250M traded, fentanyl allowed. Taken down.
+                <ul>
+                  <li>Weeks later Abacus and MGM Grand exit-scammed rather than wait</li>
+                  <li>BlackOps opened July 2025 with 41,942 listings; 63,979 by November</li>
+                </ul>
+              </li>
+              <li><strong>2025:</strong> ~$2.6B darknet inflows (Chainalysis), mostly on Russian-language markets.</li>
+            </ul>
+          </div>
+          <div class="text-col">
+            <div style="margin: 0.9rem 0 0 0; padding: 0.9rem 1.2rem; background: #151a22; border-left: 3px solid var(--amber); border-radius: 0 6px 6px 0; font-size: 1.12rem; line-height: 1.5; color: #d8dee9;">“Markets do not have enough time to build up large user numbers anymore, leading to a fragmentation, internal instability and widespread mistrust among users.”<br><span style="color: var(--muted); font-size: 0.95rem;">Europol, IOCTA 2026, p. 12</span></div>
+            <div style="margin: 0.9rem 0 0 0; padding: 0.9rem 1.2rem; background: #151a22; border-left: 3px solid var(--amber); border-radius: 0 6px 6px 0; font-size: 1.12rem; line-height: 1.5; color: #d8dee9;">“Forums function as migration hubs after a prominent market is closed down.”<br><span style="color: var(--muted); font-size: 0.95rem;">IOCTA 2026, Key Developments</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" data-notes="Where does the trade go? Europol's answer is careful: it never names Telegram or any app. It describes a hybrid ecosystem of anonymity, Tor markets intertwined with end-to-end encrypted messaging, and says the line between the surface web and the dark web is blurring. The reason is reach: an app from an app store needs no Tor Browser, no onion address, no PGP, so the customer base is far larger. The United Nations Office on Drugs and Crime does name Telegram. Its October 2024 report found thousands of channels serving Southeast Asian scam compounds, selling stolen data, malware and deepfake tools. Huione Guarantee, a Telegram-based escrow market, moved about 27 billion dollars before Telegram banned it in May 2025; its successor Tudou wound down in January 2026, but Xinbi still trades. So the shift is real, but it is an addition to the markets, not a replacement.">
+        <div class="section-tag">06 / Europol · UNODC · 2024–2026</div>
+        <h2>A “Hybrid Ecosystem of Anonymity”</h2>
+        <div class="split" style="align-items: flex-start;">
+          <div class="text-col">
+            <ul>
+              <li><strong>Europol never names an app.</strong> It says markets are “intertwining more and more with E2EE messaging platforms.”</li>
+              <li><strong>Why criminals like apps:</strong> no Tor, no PGP, an app store, a bigger audience.</li>
+              <li><strong>UNODC names it, Oct 2024:</strong> thousands of Telegram channels selling stolen data, malware and deepfake kits to Southeast Asian scam compounds.
+                <ul>
+                  <li>Huione Guarantee moved $27B before Telegram banned it (May 2025)</li>
+                  <li>Its successor Tudou closed Jan 2026; Xinbi still trades</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+          <div class="text-col">
+            <div style="margin: 0.9rem 0 0 0; padding: 0.9rem 1.2rem; background: #151a22; border-left: 3px solid var(--amber); border-radius: 0 6px 6px 0; font-size: 1.12rem; line-height: 1.5; color: #d8dee9;">“The distinction between surface and dark web communication channels is becoming increasingly blurred, as E2EE platforms and anonymised services now connect the two realms.”<br><span style="color: var(--muted); font-size: 0.95rem;">IOCTA 2026, p. 11</span></div>
+            <div style="margin: 0.9rem 0 0 0; padding: 0.9rem 1.2rem; background: #151a22; border-left: 3px solid var(--amber); border-radius: 0 6px 6px 0; font-size: 1.12rem; line-height: 1.5; color: #d8dee9;">“As these technologies become more accessible, they allow criminals to operate with a larger user base.”<br><span style="color: var(--muted); font-size: 0.95rem;">IOCTA 2026, p. 7</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" data-notes="Part two. A lot of people, criminals included, believe Telegram is private. Let us look at what it actually is.">
+        <div style="max-width: 980px; margin: 0 auto; width: 100%; display: flex; flex-direction: column; justify-content: center; gap: 1.1rem;">
+          <div class="section-tag">07 / Part 2</div>
+          <h1 style="font-size: clamp(2.4rem, 4.2vw, 3.6rem);">Telegram is not a safe room.</h1>
+          <div class="subtitle" style="max-width: 860px; font-size: 1.35rem;">It's a shop window with the lights on.</div>
+        </div>
+      </section>
+
+      <section class="slide" data-notes="Start with the basics most users get wrong. Telegram's ordinary chats, groups and channels are cloud chats: encrypted to Telegram's servers, stored there, readable by Telegram. Only the opt-in one-to-one secret chats are end-to-end encrypted, and groups can never be. The client code points to data centres in Miami, Amsterdam and Singapore; the company runs from Dubai. Telegram's defence is the FAQ on the right: data and keys split across legal entities in different jurisdictions, so no single government can compel it. Then in August 2024 Pavel Durov was arrested in France, and Telegram changed its policy to hand IP addresses and phone numbers to authorities in response to valid legal requests. That is door three from last month, the operator, opening.">
+        <div class="section-tag">08 / Telegram · What It Actually Is</div>
+        <h2>Cloud Chats, Split Keys, and a Change of Policy</h2>
+        <div class="split" style="align-items: flex-start;">
+          <div class="text-col">
+            <ul>
+              <li><strong>Not end-to-end encrypted by default.</strong> Groups and channels never are; only opt-in one-to-one “secret chats” are.</li>
+              <li><strong>Where the data sits:</strong> data centres in Miami, Amsterdam and Singapore; the company is in Dubai.</li>
+              <li><strong>Aug 2024:</strong> Pavel Durov arrested in France over crime on the platform.
+                <ul>
+                  <li>Since then Telegram hands police IP addresses and phone numbers on valid requests</li>
+                </ul>
+              </li>
+              <li><strong>Door 3 from November:</strong> the operator can be made to cooperate.</li>
+            </ul>
+          </div>
+          <div class="text-col">
+            <div style="margin: 0.9rem 0 0 0; padding: 0.9rem 1.2rem; background: #151a22; border-left: 3px solid var(--amber); border-radius: 0 6px 6px 0; font-size: 1.12rem; line-height: 1.5; color: #d8dee9;">“Cloud chat data is stored in multiple data centers around the globe that are controlled by different legal entities spread across different jurisdictions… The relevant decryption keys are split into parts and are never kept in the same place as the data they protect.”<br><span style="color: var(--muted); font-size: 0.95rem;">Telegram FAQ</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" data-notes="Door four is inside the data centre. In June 2025 the Russian investigative outlet iStories, with OCCRP, recorded their own Telegram traffic with Wireshark and traced the IP addresses to Global Network Management, a company registered in Antigua and Barbuda. Court records from a Florida case show its owner, Vladimir Vedeneev, is a St Petersburg network engineer; his company leased more than 10,000 IP addresses to Telegram, he was the only person authorised to access Telegram's servers in a Miami data centre, his company owns a router in the server room, and Durov empowered him to sign documents as Telegram's CFO. A sister company, Electrontelecom, assigns more than 5,000 more Telegram addresses, and its 2024 accounts show the FSB as a major client, installing equipment for an FSB surveillance system in St Petersburg. Be precise here: iStories found no evidence that any data was handed over, and Telegram denies providers have access. The risk is metadata. Telegram's protocol puts an unencrypted device identifier, the auth_key_id, on each message, so whoever watches the wire can tie traffic to one device and its IP address, even for secret chats.">
+        <div class="section-tag">09 / iStories &amp; OCCRP · June 10, 2025</div>
+        <h2>Door 4: The Man in the Middle</h2>
+        <div class="split" style="align-items: flex-start;">
+          <div class="text-col">
+            <ul>
+              <li><strong>Reporters ran Wireshark on their own Telegram chats:</strong> the IPs belonged to Global Network Management, registered in Antigua.</li>
+              <li><strong>Its owner, Vladimir Vedeneev:</strong> 10,000+ Telegram IPs; the only person authorised in its Miami data centre; owns a router in the server room; signed as Telegram's CFO.</li>
+              <li><strong>A sister firm, Electrontelecom:</strong> 5,000+ Telegram IPs; FSB surveillance equipment among its clients.</li>
+              <li><strong>The caveat:</strong> no evidence that data was handed over. Telegram denies any access.</li>
+              <li><strong>The risk is metadata:</strong> an unencrypted <code>auth_key_id</code> on every message ties traffic to one device.</li>
+            </ul>
+          </div>
+          <div class="text-col">
+            <div style="margin: 0.9rem 0 0 0; padding: 0.9rem 1.2rem; background: #151a22; border-left: 3px solid var(--amber); border-radius: 0 6px 6px 0; font-size: 1.12rem; line-height: 1.5; color: #d8dee9;">“When people don't know what is actually going on, but assume they have metadata privacy, they can unknowingly make risky choices, bringing danger to themselves and the people they're communicating with.”<br><span style="color: var(--muted); font-size: 0.95rem;">John Scott-Railton, Citizen Lab, in iStories</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" data-notes="Part three. If Telegram is this exposed, who is still using it? The amateurs. The serious Russian crews left, and the reason tells us how the Russian state treats them.">
+        <div style="max-width: 980px; margin: 0 auto; width: 100%; display: flex; flex-direction: column; justify-content: center; gap: 1.1rem;">
+          <div class="section-tag">10 / Part 3</div>
+          <h1 style="font-size: clamp(2.4rem, 4.2vw, 3.6rem);">The professionals already left.</h1>
+          <div class="subtitle" style="max-width: 860px; font-size: 1.35rem;">Russia's ransomware crews treat Telegram as a billboard, not a back room.</div>
+        </div>
+      </section>
+
+      <section class="slide" data-notes="Recorded Future's Insikt Group calls it controlled impunity. Since Operation Endgame began in May 2024, Russian police have made showy arrests, but of expendable people: money launderers, low-level affiliates. Crews useful to the security services are left alone. The evidence is mostly the Conti and Black Basta leaked chats, and Insikt itself calls it anecdotal, so say it that way. A Qakbot developer claimed Conti's leader, Stern, identified by German authorities as Vitalii Kovalev, was linked to the FSB. Another Conti figure, Professor, gave a list to the GRU and talked about paying SVR contacts. Conti targeted Bellingcat's investigators, reportedly for the FSB, which matters to an OSINT community like ours. Several of these people are on the EU Most Wanted list and Russian prosecutors have done nothing. Insikt's summary: the relationship has gone from passive tolerance to active management.">
+        <div class="section-tag">11 / Recorded Future · Dark Covenant 3.0 · Oct 2025</div>
+        <h2>“Controlled Impunity”</h2>
+        <div class="split" style="align-items: flex-start;">
+          <div class="text-col">
+            <ul>
+              <li><strong>The deal:</strong> selective arrests of expendable players; protection for crews useful to the security services.</li>
+              <li><strong>Conti, from its own leaked chats:</strong>
+                <ul>
+                  <li>Leader “Stern” (Vitalii Kovalev) linked to the FSB</li>
+                  <li>“Professor” gave a list to the GRU and had “paying” SVR contacts</li>
+                  <li>Targeted Bellingcat's investigators, reportedly for the FSB</li>
+                </ul>
+              </li>
+              <li><strong>Russian prosecutors have not touched them,</strong> despite EU Most Wanted listings.</li>
+            </ul>
+          </div>
+          <div class="text-col">
+            <div style="margin: 0.9rem 0 0 0; padding: 0.9rem 1.2rem; background: #151a22; border-left: 3px solid var(--amber); border-radius: 0 6px 6px 0; font-size: 1.12rem; line-height: 1.5; color: #d8dee9;">“The Russian government's relationship with cybercriminals has evolved from passive tolerance to active management.”<br><span style="color: var(--muted); font-size: 0.95rem;">Insikt Group, Dark Covenant 3.0, p. 3</span></div>
+            <div style="margin: 0.9rem 0 0 0; padding: 0.9rem 1.2rem; background: #151a22; border-left: 3px solid var(--amber); border-radius: 0 6px 6px 0; font-size: 1.12rem; line-height: 1.5; color: #d8dee9;">“Conti members openly shared information with the Intelligence Services to fulfill intelligence requirements.”<br><span style="color: var(--muted); font-size: 0.95rem;">Dark Covenant 3.0, p. 14</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" data-notes="So where do the professionals talk? Recruiting is still public: Insikt counted at least 21 new ransomware affiliate programmes since May 2024, advertised on Ramp, XSS, BreachForums and Telegram, and operators still prefer Russian speakers because they assume English speakers are researchers or police. But negotiation and coordination have moved. On Exploit and XSS, users tell each other that centralised platforms and email providers comply with law enforcement, and recommend Session, Jabber and Tox, while warning that Tox can leak IP addresses between users. Insikt also notes Telegram's low barriers fill it with copycats and resold leaks, which pushes serious crews further off public channels. Their phrase for the result: trading scale for survivability. And Moscow is closing Telegram from the other side: Roskomnadzor began throttling it in February 2026, OONI measured about 95 percent failure on many Russian networks by April, and users are being pushed onto the state messenger MAX. The irony: the platform criminals fled to is now distrusted by criminals and blocked by the state they live in.">
+        <div class="section-tag">12 / Dark Covenant 3.0 · Underground Forums 2024–2025</div>
+        <h2>Off Telegram: Session, Jabber, Tox</h2>
+        <div class="split" style="align-items: flex-start;">
+          <div class="text-col">
+            <ul>
+              <li><strong>Recruiting still happens in public:</strong> 21+ ransomware affiliate programmes advertised on Ramp, XSS, BreachForums and Telegram since May 2024.</li>
+              <li><strong>Negotiating doesn't.</strong> English speakers are presumed researchers or police.</li>
+              <li><strong>Telegram's own problem:</strong> low barriers mean copycats and resold leaks, which pushes serious crews off public channels.</li>
+              <li><strong>And Moscow is closing it:</strong> throttled since Feb 2026; OONI saw ~95% failure by April; users pushed to the state messenger MAX.</li>
+            </ul>
+          </div>
+          <div class="text-col">
+            <div style="margin: 0.9rem 0 0 0; padding: 0.9rem 1.2rem; background: #151a22; border-left: 3px solid var(--amber); border-radius: 0 6px 6px 0; font-size: 1.12rem; line-height: 1.5; color: #d8dee9;">“Insikt Group observed users increasingly urging each other to move to decentralized messaging platforms, citing that centralized communications platforms and email providers comply with law enforcement. Multiple users recommended moving communications from Telegram to platforms such as Session, Jabber, and Tox.”<br><span style="color: var(--muted); font-size: 0.95rem;">Dark Covenant 3.0, p. 18</span></div>
+            <div style="margin: 0.9rem 0 0 0; padding: 0.9rem 1.2rem; background: #151a22; border-left: 3px solid var(--amber); border-radius: 0 6px 6px 0; font-size: 1.12rem; line-height: 1.5; color: #d8dee9;">“…trading scale for survivability.”<br><span style="color: var(--muted); font-size: 0.95rem;">p. 19</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" data-notes="Part four, and this one is about us, not criminals. Blocking is not only something authoritarian states do.">
+        <div style="max-width: 980px; margin: 0 auto; width: 100%; display: flex; flex-direction: column; justify-content: center; gap: 1.1rem;">
+          <div class="section-tag">13 / Part 4</div>
+          <h1 style="font-size: clamp(2.4rem, 4.2vw, 3.6rem);">Democracies block too.</h1>
+          <div class="subtitle" style="max-width: 860px; font-size: 1.35rem;">Not with firewalls. With fines on the DNS.</div>
+        </div>
+      </section>
+
+      <section class="slide" data-notes="On October 21 a French court sided with beIN, the Qatari sports broadcaster, against Quad9, the Swiss non-profit that runs the public resolver at 9.9.9.9, for not blocking domains beIN says stream its matches. The fine was cut from 580,000 to 1,000 euros a day, but Quad9 faces about 20 similar suits in France, so it announced it would stop serving France from November 24. An appeal is pending; check its blog for the current state before you present. It is part of a pattern: Cisco's OpenDNS already left France and Portugal, Mullvad shut its public DNS on November 2 and now sponsors Quad9, and a Belgian order requires Cloudflare, Google and Cisco to block through their resolvers by early January, which all three have appealed. Cloudflare's argument is worth knowing because it is ours: a resolver block leaves the content online, takes down whole domains, gives users no explanation, is beaten by changing resolver in under a minute, and pushes people onto ISP resolvers that may sell their browsing data. OONI's DNS tests are how anyone can measure this from inside a country.">
+        <div class="section-tag">14 / Oct–Nov 2026 · France, Belgium &amp; the Public Resolvers</div>
+        <h2>Quad9 Fined Out of France</h2>
+        <div class="split" style="align-items: flex-start;">
+          <div class="text-col">
+            <ul>
+              <li><strong>Oct 21, 2026:</strong> a French court sides with beIN Sports against Quad9, the Swiss non-profit resolver at <code>9.9.9.9</code>: €1,000 a day for not blocking match streams.</li>
+              <li><strong>~20 similar suits pending</strong>, so Quad9 announced its exit from France from Nov 24; appeal pending.</li>
+              <li><strong>The pattern:</strong> Cisco OpenDNS left France and Portugal · Mullvad closed its public DNS Nov 2 · Belgium orders Cloudflare, Google and Cisco to block by Jan 2027 (appealed).</li>
+              <li><strong>Cloudflare's case against it:</strong> the content stays up, whole domains go down, users get no explanation, and a resolver switch beats it.</li>
+            </ul>
+          </div>
+          <div class="text-col">
+            <div style="margin: 0.9rem 0 0 0; padding: 0.9rem 1.2rem; background: #151a22; border-left: 3px solid var(--amber); border-radius: 0 6px 6px 0; font-size: 1.12rem; line-height: 1.5; color: #d8dee9;">“Forcing Quad9 to block domain names does not take the content out of circulation.”<br><span style="color: var(--muted); font-size: 0.95rem;">Quad9, Farewell, France, Oct 22 2026</span></div>
+            <div style="margin: 0.9rem 0 0 0; padding: 0.9rem 1.2rem; background: #151a22; border-left: 3px solid var(--amber); border-radius: 0 6px 6px 0; font-size: 1.12rem; line-height: 1.5; color: #d8dee9;">“Any Internet user who wants to reach a blocked site can circumvent the block in less than a minute.”<br><span style="color: var(--muted); font-size: 0.95rem;">Cloudflare, A canary in the coal mine, Nov 2026</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" data-notes="Four lessons, one for each door. First, ask who holds the keys, the updates and the servers, and prefer open source on mainstream hardware with end-to-end encryption by default; Signal, not a cloud chat that markets itself as private. Second, centralised platforms comply, with courts, with police, and sometimes with governments you would not choose; plan for it. Third, metadata is the leak: Telegram's device identifier, the advertising ID that Webloc buys from November's slide 45, your resolver's logs. Encrypting content is not enough. Fourth, circumvention is infrastructure, and somebody has to run it: Tor relays, Snowflake proxies, resolvers, OONI probes. Which is exactly what the clinic does next.">
+        <div class="section-tag">15 / Recap · What It Means for Defenders</div>
+        <h2>Four Lessons, One Per Door</h2>
+        <div class="recap-grid">
+          <div class="recap-item"><strong>Ask who holds the keys, the updates, the servers</strong>Open source, mainstream hardware, end-to-end by default. Signal, not a “private” cloud chat.</div>
+          <div class="recap-item"><strong>Centralised platforms comply</strong>With courts, with police, and sometimes with the wrong government. Plan for it.</div>
+          <div class="recap-item"><strong>Metadata is the leak</strong>Telegram's <code>auth_key_id</code>, your phone's ad ID (Webloc), your resolver's logs. Content encryption is not enough.</div>
+          <div class="recap-item"><strong>Circumvention is infrastructure we run</strong>Tor, Snowflake, your own resolver choice, OONI measurements. Somebody has to host it.</div>
+        </div>
+        <div class="recap-takeaway"><strong>The same lesson, three more times:</strong> the markets, Telegram and the resolvers all failed at the platform, not the math. Build where no single operator can be fined, flipped or tapped.</div>
+      </section>
+
+      <section class="slide" data-notes="Now the hands-on part, about 90 minutes, and you leave with three things. One, a Tor Browser you understand: what a circuit is, what the security levels do, why you should not resize the window, and what an onion service is. Two, a Snowflake proxy running, so your browser becomes a bridge for someone in Iran or Russia; Tor's Snowflake Volunteer app does the same from an Android phone. Three, your own breach exposure checked without handing anyone new data, using Have I Been Pwned's k-anonymity model, where only the first five characters of a password hash ever leave your machine. And if there is time, ransomware.live, which tracks leak-site postings so you can see whether your employer has been hit without visiting a leak site yourself. The full checklist and links are on the workshops page.">
+        <div class="section-tag">16 / Now · The Clinic · 90 Minutes</div>
+        <h2>Dark Web for Defenders</h2>
+        <div class="split">
+          <div class="text-col">
+            <ul>
+              <li><strong>1 · A Tor Browser you understand:</strong> circuits, security levels, why you don't resize the window, onion services.</li>
+              <li><strong>2 · A Snowflake proxy running:</strong> your browser becomes a bridge for someone in Iran or Russia.</li>
+              <li><strong>3 · Your breach exposure, checked safely:</strong> Have I Been Pwned's k-anonymity range search; never paste a password into a site.</li>
+              <li><strong>4 · What ransomware.live shows about your employer:</strong> leak-site victims, without visiting a leak site.</li>
+            </ul>
+            <p class="subtitle" style="font-size: 1.05rem; margin-top: 0.6rem;">Checklist and links: <code>cypherpunksociety.org/workshops</code></p>
+          </div>
+          <div class="photo-grid-2">
+          <div class="photo-card tall contain">
+            <img src="/slides-img/tor-snowflake-logo.png" alt="Tor Snowflake logo">
+            <div class="photo-caption"><strong>Snowflake:</strong> run a bridge from your browser. (Logo: The Tor Project, CC BY 3.0 US)</div>
+          </div>
+          <div class="photo-card tall">
+            <img src="/slides-img/troy-hunt.jpg" alt="Troy Hunt">
+            <div class="photo-caption"><strong>Troy Hunt:</strong> built Have I Been Pwned on k-anonymity. (Photo: Troy Hunt, CC BY-SA 4.0)</div>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" data-notes="Everything tonight comes from these sources, and two of them, Dark Covenant and the iStories investigation, rest partly on leaked chats and documents rather than court findings, so quote them with that caveat. The slides from both meetings are on the website, in the talks archive on the docs page.">
+        <div class="section-tag">17 / Sources &amp; Further Reading</div>
+        <h2>Read These Before You Repeat Me</h2>
+        <div class="recap-grid dense">
+          <div class="recap-item"><strong>Europol</strong>IOCTA 2026, <em>The evolving threat landscape</em> (doi:10.2813/5737847); Operation TorNado release, Nov 13 2026</div>
+          <div class="recap-item"><strong>UNODC</strong>Transnational organized crime and the convergence of cyber-enabled fraud, Oct 2024</div>
+          <div class="recap-item"><strong>Recorded Future, Insikt Group</strong>Dark Covenant 3.0: Controlled Impunity and Russia's Cybercriminals, Oct 22 2025</div>
+          <div class="recap-item"><strong>iStories &amp; OCCRP</strong>Roman Anin, Nikita Kondratyev: Telegram, the FSB, and the Man in the Middle, Jun 10 2025</div>
+          <div class="recap-item"><strong>Quad9 &amp; Cloudflare</strong>Farewell, France (Oct 22 2026); Quad9's withdrawal from France: a canary in the coal mine (Nov 2026)</div>
+          <div class="recap-item"><strong>Measure it yourself</strong>OONI Explorer findings on Russia; Chainalysis Crypto Crime Report; TRM Labs on Huione and Xinbi</div>
+          <div class="recap-item"><strong>From November</strong>Slides 25–28 (markets, crime phones) and 45 (Webloc) at <code>/slides</code>; Joseph Cox, <em>Dark Wire</em></div>
+          <div class="recap-item"><strong>Talks archive</strong>Every meeting's slides: <code>cypherpunksociety.org/docs#talks</code></div>
+        </div>
+      </section>
+
+
+
+
+
+
+    </div>
+
+    <div id="notes-panel" class="notes-panel">
+      <div class="notes-label">Speaker Notes (Press 'N' to toggle)</div>
+      <div id="notes-content"></div>
+    </div>
+
+    <div class="bottombar">
+      <div id="slide-counter">Slide 1 / 17</div>
+      <div>Click any archival photo to zoom · <code>←</code> <code>→</code> Navigate · <code>N</code> Speaker Notes · <code>F</code> Fullscreen</div>
+      <div class="controls">
+        <button onclick="prevSlide()">← Prev</button>
+        <button onclick="nextSlide()">Next →</button>
+        <button onclick="toggleNotes()">Notes (N)</button>
+        <button onclick="toggleFullscreen()">Fullscreen (F)</button>
+      </div>
+      <div id="progress-bar" class="progress-bar" style="width: 3%;"></div>
+    </div>
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const counter = document.getElementById('slide-counter');
+    const progressBar = document.getElementById('progress-bar');
+    const notesPanel = document.getElementById('notes-panel');
+    const notesContent = document.getElementById('notes-content');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    let current = 0;
+
+    function updateSlide(idx) {
+      if (idx < 0 || idx >= slides.length) return;
+      slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+      current = idx;
+      counter.textContent = `Slide ${current + 1} / ${slides.length}`;
+      progressBar.style.width = `${((current + 1) / slides.length) * 100}%`;
+      notesContent.textContent = slides[current].getAttribute('data-notes') || '';
+      if (window.location.hash !== `#slide-${current + 1}`) {
+        history.replaceState(null, '', `#slide-${current + 1}`);
+      }
+    }
+
+    function nextSlide() { updateSlide(current + 1); }
+    function prevSlide() { updateSlide(current - 1); }
+    function toggleNotes() { notesPanel.classList.toggle('visible'); }
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    document.querySelectorAll('.photo-card img').forEach(img => {
+      img.addEventListener('click', () => {
+        lightboxImg.src = img.src;
+        lightbox.classList.add('open');
+      });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (lightbox.classList.contains('open')) {
+        if (e.key === 'Escape' || e.key === ' ') {
+          lightbox.classList.remove('open');
+          e.preventDefault();
+          return;
+        }
+      }
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault();
+        prevSlide();
+      } else if (e.key === 'n' || e.key === 'N') {
+        toggleNotes();
+      } else if (e.key === 'f' || e.key === 'F') {
+        toggleFullscreen();
+      }
+    });
+
+    function syncFromHash() {
+      const hashMatch = window.location.hash.match(/^#slide-(\d+)$/);
+      if (hashMatch) {
+        const idx = parseInt(hashMatch[1], 10) - 1;
+        if (idx >= 0 && idx < slides.length) {
+          updateSlide(idx);
+          return;
+        }
+      }
+      updateSlide(current);
+    }
+    window.addEventListener('hashchange', syncFromHash);
+    syncFromHash();
+  </script>
+</body>
+</html>
